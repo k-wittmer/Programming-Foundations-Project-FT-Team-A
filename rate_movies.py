@@ -18,11 +18,11 @@ FILE = Path(__file__).parent / "data" / "movies.json"
 
 import movies
 
-movie_library, selected_movie = movies.select_movie()
-
-new_rating = movies.add_movie_rating()
 
 def rate_movie():
+
+    movie_library, selected_movie = movies.select_movie()
+    new_rating = movies.add_movie_rating()
 
     for movie in movie_library:
         if movie["ID"] == selected_movie["ID"]:
