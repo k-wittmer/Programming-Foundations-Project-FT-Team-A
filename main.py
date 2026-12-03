@@ -5,6 +5,7 @@ import movies
 import recommendations
 import sort_movies
 import rate_movies
+import watched_status
 
 import json
 from pathlib import Path
@@ -39,7 +40,7 @@ while is_running:
         rate_movies.rate_movie()
 
     elif user_operation == 4: #Calls the add/change watched status feature.
-        xxx
+        watched_status.mark_movie_watched()
 
     elif user_operation == 5:
         movies.edit_movie()
