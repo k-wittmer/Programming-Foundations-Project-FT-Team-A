@@ -20,8 +20,8 @@ FILE = Path(__file__).parent / "data" / "movies.json"
 import random
 from unwatched_movies import get_unwatched_movies
 
-def recommend_random_movie(movies):
-    unwatched_movies = get_unwatched_movies(movies)
+def recommend_random_movie():
+    unwatched_movies = get_unwatched_movies()
 
     if not unwatched_movies:
         return
@@ -31,8 +31,7 @@ def recommend_random_movie(movies):
 
 #function testing
 if __name__ == "__main__":
-    movie_library = movies.load_movie_library()
-    recommended_movie = recommend_random_movie(movie_library)
+    recommended_movie = recommend_random_movie()
     if recommended_movie:
         print(
         f'Title: {recommended_movie["title"]} | '
