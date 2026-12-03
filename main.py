@@ -6,6 +6,8 @@ import recommendations
 import sort_movies
 import rate_movies
 import watched_status
+import random_movie_recommendation
+import unwatched_movies
 
 import json
 from pathlib import Path
@@ -57,14 +59,24 @@ while is_running:
     elif user_operation == 9:
         sort_movies.sort_movies()
 
-    elif user_operation == 10: #xxx
-        xxx
+    elif user_operation == 10: #Calls the display random movie recommendation feature.
+        recommended_movie = random_movie_recommendation.recommend_random_movie()
+        if recommended_movie:
+            print(
+                    f'Title: {recommended_movie["title"]} | '
+                    f'Genre: {recommended_movie["genre"]} | '
+                    f'Rating: {recommended_movie["rating"]}')
 
     elif user_operation == 11: # Calls the genre suggestion feature.
         recommendations.genre_suggestion()
 
-    elif user_operation == 12: #xxx
-        xxx
+    elif user_operation == 12: #Calls the display unwatched movies feature.
+        unwatched_list = unwatched_movies.get_unwatched_movies()
+        for movie in unwatched_list:
+            print(
+                    f'Title: {movie["title"]} | '
+                    f'Genre: {movie["genre"]} | '
+                    f'Rating: {movie["rating"]}')
 
     elif user_operation == 0: #Exits the programm.
         is_running = False
