@@ -29,7 +29,7 @@ def mark_movie_watched():
     
     #ask user to change watch status
     print("1. Mark movie as watched")
-    print("2. Mark movie as unwathced")
+    print("2. Mark movie as unwatched")
 
     choice = input("Choose function: ").strip()
 
