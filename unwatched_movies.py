@@ -21,10 +21,11 @@ FILE = Path(__file__).parent / "data" / "movies.json"
 
 
 
-def get_unwatched_movies(movies):
+def get_unwatched_movies():
     unwatched_movies = []
+    movie_library = movies.load_movie_library()
 
-    for movie in movies:
+    for movie in movie_library:
         if not movie["watched"]:
             unwatched_movies.append(movie)
 
@@ -33,6 +34,7 @@ def get_unwatched_movies(movies):
 
     return unwatched_movies
 
+#testing the function
 if __name__ == "__main__":
      movie_library = movies.load_movie_library()
      result = get_unwatched_movies(movie_library)
