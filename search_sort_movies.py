@@ -23,7 +23,6 @@ FILE = Path(__file__).parent / "data" / "movies.json"
 
 import movies
 
-movie_library = movies.load_movie_library()
 
 def search_by_genre(movies, genre):
     results = []
@@ -34,17 +33,6 @@ def search_by_genre(movies, genre):
 
     return results
 
-selected_genre = input("Enter a genre: ")
-results = search_by_genre(movie_library, selected_genre)
-
-if not results:
-    print("No movies in selected genre")
-else:
-    for movie in results:
-        print(
-                    f'Title: {movie["title"]} | '
-                    f'Genre: {movie["genre"]} | '
-                    f'Rating: {movie["rating"]}')
 
 def search_by_rating(movies, rating):
     results = []
@@ -55,17 +43,6 @@ def search_by_rating(movies, rating):
     
     return results
 
-selected_rating = int(input("Enter a rating: "))
-results = search_by_rating(movie_library, selected_rating)
-
-if not results:
-    print("No movies in selected rating")
-else:
-    for movie in results:
-        print(
-                    f'Title: {movie["title"]} | '
-                    f'Genre: {movie["genre"]} | '
-                    f'Rating: {movie["rating"]}')
 
 def search_by_title(movies, title):
     results = []
@@ -75,14 +52,64 @@ def search_by_title(movies, title):
             results.append(movie)
     return results
 
-selected_title = input("Enter a title: ")
-results = search_by_title(movie_library, selected_title)
 
-if not results:
-    print("No movies in selected title")
-else:
-   for movie in results:
-           print(
-                    f'Title: {movie["title"]} | '
-                    f'Genre: {movie["genre"]} | '
-                    f'Rating: {movie["rating"]}') 
+def search_movies():
+    movie_library = movies.load_movie_library()
+    while True:
+        print("Select the number of operation that you want to do:")
+        print("1 - Search by title")
+        print("2 - Search by genre")
+        print("3 - Search by rating")
+        print("0 - Return to main menu")
+
+        choice = input("Enter the number of operation that you want to do: ").strip()
+
+        if choice == "0":
+            return
+
+        elif choice == "1":
+            selected_title = input("Enter a title: ")
+            results = search_by_title(movie_library, selected_title)
+
+            if not results:
+                print("No movies in selected title")
+            else:
+                for movie in results:
+                    print(
+                                f'Title: {movie["title"]} | '
+                                f'Genre: {movie["genre"]} | '
+                                f'Rating: {movie["rating"]}')
+
+        elif choice == "2":
+            selected_genre = input("Enter a genre: ")
+            results = search_by_genre(movie_library, selected_genre)
+
+            if not results:
+                print("No movies in selected genre")
+            else:
+                for movie in results:
+                    print(
+                f'Title: {movie["title"]} | '
+                f'Genre: {movie["genre"]} | '
+                f'Rating: {movie["rating"]}')
+
+        elif choice == "3":
+            selected_rating = int(input("Enter a rating: "))
+            results = search_by_rating(movie_library, selected_rating)
+
+            if not results:
+                print("No movies in selected rating")
+            else:
+                for movie in results:
+                    print(
+                            f'Title: {movie["title"]} | '
+                            f'Genre: {movie["genre"]} | '
+                            f'Rating: {movie["rating"]}')
+
+        else:
+            print("Invalid input. Choose the from 1-3 or select 0 to return to main menu.")           
+
+
+#testing the function
+if __name__ == "__main__":
+    search_movies()
