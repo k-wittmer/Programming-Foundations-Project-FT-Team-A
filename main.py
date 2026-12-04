@@ -8,6 +8,7 @@ import rate_movies
 import watched_status
 import random_movie_recommendation
 import unwatched_movies
+import search_movies
 
 import json
 from pathlib import Path
@@ -53,8 +54,8 @@ while is_running:
     elif user_operation == 7: #xxx
         xxx
 
-    elif user_operation == 8: #xxx
-        xxx
+    elif user_operation == 8: #Calls search movie feature.
+        search_movies.search_movies()
 
     elif user_operation == 9:
         sort_movies.sort_movies()
