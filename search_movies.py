@@ -24,30 +24,30 @@ FILE = Path(__file__).parent / "data" / "movies.json"
 import movies
 
 
-def search_by_genre(movies, genre):
+def search_by_genre(movie_library, genre):
     results = []
 
-    for movie in movies:
+    for movie in movie_library:
         if movie["genre"].lower() == genre.lower():
             results.append(movie)
 
     return results
 
 
-def search_by_rating(movies, rating):
+def search_by_rating(movie_library, rating):
     results = []
 
-    for movie in movies:
+    for movie in movie_library:
         if movie["rating"] == rating:
             results.append(movie)
     
     return results
 
 
-def search_by_title(movies, title):
+def search_by_title(movie_library, title):
     results = []
 
-    for movie in movies:
+    for movie in movie_library:
         if title.lower() in movie["title"].lower():
             results.append(movie)
     return results
