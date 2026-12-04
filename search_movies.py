@@ -94,7 +94,18 @@ def search_movies():
                 f'Rating: {movie["rating"]}')
 
         elif choice == "3":
-            selected_rating = int(input("Enter a rating: "))
+            while True:
+                selected_rating = (input("Enter a rating from 1-5: ")).strip()
+                try:
+                    selected_rating = int(selected_rating)
+                except ValueError:
+                    print("Invalid input. Rating has to be from 1-5")
+                else:
+                    if selected_rating in range(1,6):
+                        break
+                    else:
+                        print("Invalid input. Rating has to be from 1-5")
+
             results = search_by_rating(movie_library, selected_rating)
 
             if not results:
