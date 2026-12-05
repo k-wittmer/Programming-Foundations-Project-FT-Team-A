@@ -51,8 +51,9 @@ while is_running:
     elif user_operation == 6:
         movies.delete_movie()
 
-    elif user_operation == 7: #xxx
-        xxx
+    elif user_operation == 7: 
+        movie_library = movies.load_movie_library()
+
 
     elif user_operation == 8: #Calls search movie feature.
         search_movies.search_movies()
