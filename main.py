@@ -53,6 +53,8 @@ while is_running:
 
     elif user_operation == 7: 
         movie_library = movies.load_movie_library()
+        if not movie_library:
+            print("Your movie library is empty")
 
 
     elif user_operation == 8: #Calls search movie feature.
