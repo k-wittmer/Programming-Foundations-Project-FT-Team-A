@@ -23,6 +23,27 @@ Users can add, edit, delete, search, sort, and rate movies, track their watched 
 
 ---
 
+## Running the app
+
+Open a terminal in the project folder and start the app with Python 3. It uses only the Python standard library.
+
+```sh
+python3 main.py
+```
+
+Enter a menu number and follow the prompts. Choose **7** to see the library or **0** to exit. The app saves changes in `data/movies.json` and loads them the next time you open the library.
+
+## Project structure
+
+| File | Purpose |
+|---|---|
+| `main.py`, `ui.py` | Run the main menu, read menu choices and display movie details. |
+| `movies.py` | Load and save the library, assign IDs, and add, select, edit or delete movies. |
+| `rate_movies.py`, `watched_status.py` | Update a movie’s rating or watched status. |
+| `search_movies.py`, `sort_movies.py` | Search the collection or display it in a chosen order. |
+| `recommendations.py`, `random_movie_recommendation.py`, `unwatched_movies.py` | Suggest films by genre, recommend one unwatched film or show the watchlist. |
+| `data/movies.json` | Store the list of movies between sessions. |
+
 ## ✨ Features
 
 | Feature | Description |
@@ -48,12 +69,13 @@ Each movie contains the following information:
 
 | Attribute | Description | Example |
 |-----------|-------------|---------|
+| ID | Number the app assigns when adding a movie | 2 |
 | Title | Name of the movie | Interstellar |
-| Genre | Movie category | Sci-Fi |
+| Genre | Movie category | Science-Fiction |
 | Rating | Personal rating (1–5) | 5 |
 | Watched | Whether the movie was watched | True |
 
-Movies without a rating are displayed as **"Not rated"**.
+Enter `0` at the rating prompt to leave a movie unrated.
 
 ---
 
@@ -62,9 +84,10 @@ Movies without a rating are displayed as **"Not rated"**.
 | Team Member | Responsibilities |
 |-------------|------------------|
 | **Kiran** | Add Movies, Categorize Movies, Genre Suggestions |
-| **Francisco** | Rate Movies, Watched Status, Display Library |
-| **Ryan** | Delete Movies, Sort Movies, Edit Movies |
-| **Max** | Search Movies, Random Recommendations, Watchlist |
+| **Ryan** | Delete Movies, Sort Movies, Edit Movies, Display Library |
+| **Max** | Search Movies, Random Recommendations, Watchlist, Rate Movies, Watched Status |
+
+Francisco is no longer part of Team A. Ryan took over Display Library. Max took over Rate Movies and Watched Status. All three current members share responsibility for reading and saving the JSON library.
 
 ---
 
@@ -77,9 +100,10 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to add movies to the library so that I can watch them later.
 
 ### Acceptance Criteria
-- [ ] Users can add a movie to the library.
-- [ ] The program guides users through the process.
-- [ ] A confirmation message is displayed after successful addition.
+
+- [x] Users can add a movie to the library.
+- [x] The program guides users through the process.
+- [x] A confirmation message is displayed after successful addition.
 
 ---
 
@@ -90,40 +114,43 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to categorize movies by genre so that I can search for them by genre.
 
 ### Acceptance Criteria
-- [ ] Users can assign a genre to a movie.
-- [ ] Users can change a genre if an incorrect one was assigned.
+
+- [x] Users can assign a genre to a movie.
+- [x] Users can change a genre if an incorrect one was assigned.
 
 ---
 
 ## 3. ⭐ Rate Movies
-**Responsible:** Max (Francisco)
+**Responsible:** Max
 
 ### User Story
 > As a user, I want to rate movies so that I can document my preferences.
 
 ### Acceptance Criteria
-- [ ] Users can select an existing movie to rate.
-- [ ] Ratings must be between 1 and 5.
-- [ ] Ratings are saved and displayed with the movie.
-- [ ] Existing ratings can be changed.
-- [ ] Invalid selections or ratings display an error message.
-- [ ] Invalid operations do not modify stored data.
+
+- [x] Users can select an existing movie to rate.
+- [x] Ratings must be between 1 and 5.
+- [x] Ratings are saved and displayed with the movie.
+- [x] Existing ratings can be changed.
+- [x] Invalid selections or ratings display an error message.
+- [ ] Invalid operations do not modify stored data. With an empty library, rating a movie still triggers a save.
 
 ---
 
 ## 4. ✅ Mark Movies as Watched
-**Responsible:** Max (Francisco)
+**Responsible:** Max
 
 ### User Story
 > As a user, I want to mark movies as watched so that I can see which movies I have already watched.
 
 ### Acceptance Criteria
-- [ ] Users can select an existing movie.
-- [ ] Selected movies can be marked as watched.
-- [ ] Other movies remain unchanged.
-- [ ] Watched status is saved and displayed.
-- [ ] Movies can be marked as unwatched again.
-- [ ] Invalid selections display an error without changing data.
+
+- [x] Users can select an existing movie.
+- [x] Selected movies can be marked as watched.
+- [x] Other movies remain unchanged.
+- [x] Watched status is saved and displayed.
+- [x] Movies can be marked as unwatched again.
+- [x] Invalid selections display an error without changing data.
 
 ---
 
@@ -134,27 +161,29 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to delete movies so that I can clean up my library.
 
 ### Acceptance Criteria
-- [ ] Users can select an existing movie to delete.
-- [ ] Only the selected movie is removed.
-- [ ] Other movies remain unchanged.
-- [ ] Successful deletion displays a confirmation message.
-- [ ] Empty libraries or invalid selections display an error.
-- [ ] Invalid operations do not delete any movies.
+
+- [x] Users can select an existing movie to delete.
+- [x] Only the selected movie is removed.
+- [x] Other movies remain unchanged.
+- [x] Successful deletion displays a confirmation message.
+- [x] Empty libraries or invalid selections display an error.
+- [x] Invalid operations do not delete any movies.
 
 ---
 
 ## 6. 📋 Display Movie Library
-**Responsible:** Francisco
+**Responsible:** Ryan
 
 ### User Story
 > As a user, I want to display my entire movie library so that I can see all my movies.
 
 ### Acceptance Criteria
-- [ ] Users can display the entire library.
-- [ ] All stored movies are displayed.
-- [ ] Each movie shows its title, genre, rating, and watched status.
-- [ ] Displaying movies does not modify stored data.
-- [ ] An empty library displays an appropriate message.
+
+- [x] Users can display the entire library.
+- [x] All stored movies are displayed.
+- [x] Each movie shows its title, genre, rating, and watched status.
+- [x] Displaying movies does not modify stored data.
+- [x] An empty library displays an appropriate message.
 
 ---
 
@@ -165,13 +194,14 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to search for movies by title, genre, or rating so that I can quickly find movies matching my preferences.
 
 ### Acceptance Criteria
-- [ ] Users can search by title.
-- [ ] Users can search by genre.
-- [ ] Users can search by rating.
-- [ ] All matching movies are displayed.
-- [ ] Title searches are case-insensitive.
-- [ ] Genre searches are case-insensitive.
-- [ ] A message is displayed if no matching movies are found.
+
+- [x] Users can search by title.
+- [x] Users can search by genre.
+- [x] Users can search by rating.
+- [x] All matching movies are displayed.
+- [x] Title searches are case-insensitive.
+- [x] Genre searches are case-insensitive.
+- [x] A message is displayed if no matching movies are found.
 
 ---
 
@@ -182,14 +212,15 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to sort movies by title, genre, or rating so that I can organize and find movies more easily.
 
 ### Acceptance Criteria
-- [ ] Users can sort titles alphabetically (A–Z).
-- [ ] Users can sort genres alphabetically (A–Z).
-- [ ] Users can sort ratings from highest to lowest.
-- [ ] Movies without ratings appear last when sorting by rating.
-- [ ] Sorted results show title, genre, rating, and watched status.
-- [ ] Missing ratings are displayed as "Not rated".
-- [ ] Sorting does not modify movie details.
-- [ ] Empty libraries display "Your movie library is empty".
+
+- [x] Users can sort titles alphabetically (A–Z).
+- [x] Users can sort genres alphabetically (A–Z).
+- [x] Users can sort ratings from highest to lowest.
+- [x] Movies without ratings appear last when sorting by rating.
+- [x] Sorted results show title, genre, rating, and watched status.
+- [x] Missing ratings are displayed as "Not rated".
+- [x] Sorting does not modify movie details.
+- [x] Empty libraries display "Your movie library is empty".
 
 ---
 
@@ -200,14 +231,15 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to edit a movie's title or genre so that I can correct mistakes without deleting and re-adding the movie.
 
 ### Acceptance Criteria
-- [ ] Users can select an existing movie.
-- [ ] Users can edit the title or genre.
-- [ ] Valid changes are reflected in the library.
-- [ ] Empty or whitespace-only values are rejected.
-- [ ] Invalid changes preserve the existing values.
-- [ ] Ratings and watched status remain unchanged.
-- [ ] Invalid selections display an error message.
-- [ ] An empty library cannot be edited.
+
+- [x] Users can select an existing movie.
+- [x] Users can edit the title or genre.
+- [x] Valid changes are reflected in the library.
+- [x] Empty or whitespace-only values are rejected.
+- [x] Invalid changes preserve the existing values.
+- [x] Ratings and watched status remain unchanged.
+- [x] Invalid selections display an error message.
+- [x] An empty library cannot be edited.
 
 ---
 
@@ -218,10 +250,11 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to receive a random movie recommendation from my library so that I can decide what to watch without searching manually.
 
 ### Acceptance Criteria
-- [ ] The program randomly selects an unwatched movie.
-- [ ] The recommended movie's title and genre are displayed.
-- [ ] Only unwatched movies are eligible.
-- [ ] A message is displayed if no unwatched movies are available.
+
+- [x] The program randomly selects an unwatched movie.
+- [x] The recommended movie's title and genre are displayed.
+- [x] Only unwatched movies are eligible.
+- [x] A message is displayed if no unwatched movies are available.
 
 ---
 
@@ -232,9 +265,10 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to receive movie suggestions based on a genre I provide so that I do not have to search the library manually.
 
 ### Acceptance Criteria
-- [ ] Users can request movie suggestions by genre.
-- [ ] The program selects three random movies from the chosen genre.
-- [ ] The selected movies are displayed to the user.
+
+- [x] Users can request movie suggestions by genre.
+- [x] The program selects up to three different movies at random from the chosen genre.
+- [x] The selected movies are displayed to the user.
 
 ---
 
@@ -245,58 +279,52 @@ Movies without a rating are displayed as **"Not rated"**.
 > As a user, I want to display all movies I have not watched yet so that I can easily find something new to watch.
 
 ### Acceptance Criteria
-- [ ] Only unwatched movies are displayed.
-- [ ] Each movie displays its title, genre, and rating.
-- [ ] A message is displayed if no unwatched movies are available.
+
+- [x] Only unwatched movies are displayed.
+- [x] Each movie displays its title, genre, and rating.
+- [x] A message is displayed if no unwatched movies are available.
 
 ---
 
-## 💻 Example Interface
-
-The following illustrates the planned command-line interface:
+## 💻 Main Menu
 
 ```text
-========================================
-           🎬 MOVIE LIBRARY
-========================================
+1 - Add Movie
+2 - Categorize Movie
+3 - Rate Movie
+4 - Mark Movie as Watched
+5 - Edit Movie
+6 - Delete Movie
+7 - Display Library
+8 - Search Movies
+9 - Sort Movies
+10 - Random Recommendation
+11 - Genre Suggestions
+12 - Show Unwatched Movies
 
-1. Add Movie
-2. Categorize Movie
-3. Rate Movie
-4. Mark Movie as Watched
-5. Delete Movie
-6. Display Library
-7. Search Movies
-8. Sort Movies
-9. Edit Movie
-10. Random Recommendation
-11. Genre Suggestions
-12. Show Unwatched Movies
-
-0. Exit
-
-========================================
-Enter your choice:
+0 - Exit
 ```
 
 ---
 
 ## 📈 Development Progress
 
+All 12 user stories are implemented and have been tested through the main menu. The [project timeline](Project_Timeline.md) records the final integration and test results.
+
 | Feature | Assigned To | Status |
 |---------|-------------|--------|
-| Add Movies | Kiran | ⬜ Planned |
-| Categorize Movies | Kiran | ⬜ Planned |
-| Rate Movies | Francisco | ⬜ Planned |
-| Watched Status | Francisco | ⬜ Planned |
-| Delete Movies | Ryan | ⬜ Planned |
-| Display Library | Francisco | ⬜ Planned |
-| Search Movies | Max | ⬜ Planned |
-| Sort Movies | Ryan | ⬜ Planned |
-| Edit Movies | Ryan | ⬜ Planned |
-| Random Recommendation | Max | ⬜ Planned |
-| Genre Suggestions | Kiran | ⬜ Planned |
-| Display Unwatched Movies | Max | ⬜ Planned |
+| Add Movies | Kiran | Implemented |
+| Categorize Movies | Kiran | Implemented |
+| Rate Movies | Max | Implemented |
+| Watched Status | Max | Implemented |
+| Delete Movies | Ryan | Implemented |
+| Display Library | Ryan | Implemented |
+| Search Movies | Max | Implemented |
+| Sort Movies | Ryan | Implemented |
+| Edit Movies | Ryan | Implemented |
+| Random Recommendation | Max | Implemented |
+| Genre Suggestions | Kiran | Implemented |
+| Display Unwatched Movies | Max | Implemented |
 
 ---
 
