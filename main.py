@@ -55,6 +55,9 @@ while is_running:
         movie_library = movies.load_movie_library()
         if not movie_library:
             print("Your movie library is empty")
+        else:
+            for movie in movie_library:
+                ui.display_movie(movie)
 
 
     elif user_operation == 8: #Calls search movie feature.
