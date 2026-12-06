@@ -69,11 +69,11 @@ while is_running:
 
     elif user_operation == 10: #Calls the display random movie recommendation feature.
         recommended_movie = random_movie_recommendation.recommend_random_movie()
-        if recommended_movie:
-            print(
-                    f'Title: {recommended_movie["title"]} | '
-                    f'Genre: {recommended_movie["genre"]} | '
-                    f'Rating: {recommended_movie["rating"]}')
+        if not recommended_movie:
+            print("There are no movies to recommend")
+        else:
+            ui.display_movie(recommended_movie)
+            print()
 
     elif user_operation == 11: # Calls the genre suggestion feature.
         recommendations.genre_suggestion()
