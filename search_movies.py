@@ -74,11 +74,10 @@ def search_movies():
             if not results:
                 print("No movies in selected title")
             else:
+                print()
                 for movie in results:
-                    print(
-                                f'Title: {movie["title"]} | '
-                                f'Genre: {movie["genre"]} | '
-                                f'Rating: {movie["rating"]}')
+                    ui.display_movie(movie)
+                print()
 
         elif choice == "2":
             genre_number = ui.movie_genres()
@@ -89,10 +88,8 @@ def search_movies():
                 print("No movies in selected genre")
             else:
                 for movie in results:
-                    print(
-                f'Title: {movie["title"]} | '
-                f'Genre: {movie["genre"]} | '
-                f'Rating: {movie["rating"]}')
+                    ui.display_movie(movie)
+                print()
 
         elif choice == "3":
             while True:
@@ -112,11 +109,10 @@ def search_movies():
             if not results:
                 print("No movies in selected rating")
             else:
+                print()
                 for movie in results:
-                    print(
-                            f'Title: {movie["title"]} | '
-                            f'Genre: {movie["genre"]} | '
-                            f'Rating: {movie["rating"]}')
+                    ui.display_movie(movie)
+                print()
 
         else:
             print("Invalid input. Choose the from 1-3 or select 0 to return to main menu.")           
