@@ -27,7 +27,6 @@ while is_running:
         movie_library = movies.add_movie()
         movies.save_movie_library(movie_library)
 
-
     elif user_operation == 2: #Function to add/change a category.
         movie_library, selected_movie = movies.select_movie()
         new_genre = movies.add_movie_genre()
@@ -37,7 +36,6 @@ while is_running:
                 movie["genre"] = new_genre
 
         movies.save_movie_library(movie_library)
-
 
     elif user_operation == 3: #Calls the add/change rating feature.
         rate_movies.rate_movie()
@@ -59,7 +57,6 @@ while is_running:
             for movie in movie_library:
                 ui.display_movie(movie)
             print()    
-
 
     elif user_operation == 8: #Calls search movie feature.
         search_movies.search_movies()
@@ -83,7 +80,6 @@ while is_running:
         for movie in unwatched_list:
             ui.display_movie(movie)
         print()
-
 
     elif user_operation == 0: #Exits the programm.
         is_running = False
