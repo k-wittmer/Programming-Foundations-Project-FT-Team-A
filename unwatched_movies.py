@@ -30,7 +30,7 @@ def get_unwatched_movies():
             unwatched_movies.append(movie)
 
     if not unwatched_movies:
-            print("You've seen all movies")
+            print("There are no movies to display")
 
     return unwatched_movies
 

@@ -81,10 +81,9 @@ while is_running:
     elif user_operation == 12: #Calls the display unwatched movies feature.
         unwatched_list = unwatched_movies.get_unwatched_movies()
         for movie in unwatched_list:
-            print(
-                    f'Title: {movie["title"]} | '
-                    f'Genre: {movie["genre"]} | '
-                    f'Rating: {movie["rating"]}')
+            ui.display_movie(movie)
+        print()
+
 
     elif user_operation == 0: #Exits the programm.
         is_running = False
