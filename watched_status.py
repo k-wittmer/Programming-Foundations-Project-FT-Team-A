@@ -31,17 +31,19 @@ def mark_movie_watched():
     print("1. Mark movie as watched")
     print("2. Mark movie as unwatched")
 
-    choice = input("Choose function: ").strip()
+    while True:
+        choice = input("Choose function: ").strip()
 
-    if choice == "1":
-        watched_status = True
+        if choice == "1":
+            watched_status = True
+            break
 
-    elif choice == "2":
-        watched_status = False
+        elif choice == "2":
+            watched_status = False
+            break
 
-    else:
-        print("Invalid answer")
-        return
+        else:
+            print("Invalid answer, choose 1 or 2.")
 
     #update the watch status of selected movie
     selected_movie["watched"] = watched_status
