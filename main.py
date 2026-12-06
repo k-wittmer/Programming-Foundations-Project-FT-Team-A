@@ -58,6 +58,7 @@ while is_running:
         else:
             for movie in movie_library:
                 ui.display_movie(movie)
+            print()    
 
 
     elif user_operation == 8: #Calls search movie feature.
@@ -87,6 +88,6 @@ while is_running:
 
     elif user_operation == 0: #Exits the programm.
         is_running = False
-        print("\n" + "=" * 60)
+        print("=" * 60 + "\n")
         print("Exiting the programm. Byeeee!")
-        print("=" * 60 + "\n\n")
+        print("\n" + "=" * 60 + "\n")

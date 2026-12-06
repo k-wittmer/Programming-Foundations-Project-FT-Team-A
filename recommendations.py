@@ -34,4 +34,4 @@ def genre_suggestion():
     else:
         for movie in suggested_movies:
             ui.display_movie(movie)
-
+    print()

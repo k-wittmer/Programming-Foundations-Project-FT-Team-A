@@ -3,7 +3,7 @@
 
 # Main menu
 def main_menu():
-    print("============================================================")
+    print("=" * 60 + "\n")
     print("Select the number of the operation that you want to do.")
     print("")
     print("1 - Add Movie")
@@ -20,7 +20,7 @@ def main_menu():
     print("12 - Show Unwatched Movies")
     print("")
     print("0 - Exit")
-    print("============================================================")
+    print("\n" + "=" * 60)
 
     while True:
         user_operation = input("Enter the number of the operation that you want to do: ").strip()
@@ -33,13 +33,13 @@ def main_menu():
                 break
             else:
                 print("Invalid input. Please enter the number of the operation that you want to do.")
-
+    print()
     return user_operation
 
 
 #List of movie genres
 def movie_genres():
-    print("============================================================")
+    print("=" * 60 + "\n")
     print("Select the movie genre.")
     print("")
     print("1 - Action")
@@ -60,7 +60,7 @@ def movie_genres():
     print("16 - War")
     print("17 - Western")
     print("")
-    print("============================================================")
+    print("=" * 60)
 
     while True:
         movie_genre = input("Enter the number of the movie genre: ").strip()
@@ -74,6 +74,7 @@ def movie_genres():
             else:
                 print("Invalid input. Please enter the number of the movie genre.")
 
+    print()
     return movie_genre
 
 #Dictionary of Movie Genres
