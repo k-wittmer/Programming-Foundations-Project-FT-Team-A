@@ -1,21 +1,21 @@
 [
     {
         "ID": 1,
-        "title": "Inception",
+        "title": "INCEPTION",
         "genre": "Science-Fiction",
         "rating": 5,
         "watched": false
     },
     {
         "ID": 2,
-        "title": "Interstellar",
+        "title": "INTERSTELLAR",
         "genre": "Science-Fiction",
         "rating": 5,
         "watched": true
     },
     {
         "ID": 3,
-        "title": "Frozen",
+        "title": "FROZEN",
         "genre": "Animation",
         "rating": 4,
         "watched": false
@@ -117,5 +117,12 @@
         "genre": "Animation",
         "rating": 5,
         "watched": false
+    },
+    {
+        "ID": 18,
+        "title": "THE HUNGER GAMES - SUNRISE ON THE RERAPING",
+        "genre": "Science-Fiction",
+        "rating": "**Not rated**",
+        "watched": true
     }
 ]
