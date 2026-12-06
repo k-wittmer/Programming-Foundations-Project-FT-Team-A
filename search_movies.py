@@ -22,7 +22,7 @@ from pathlib import Path
 FILE = Path(__file__).parent / "data" / "movies.json"
 
 import movies
-
+import ui
 
 def search_by_genre(movie_library, genre):
     results = []
@@ -81,7 +81,8 @@ def search_movies():
                                 f'Rating: {movie["rating"]}')
 
         elif choice == "2":
-            selected_genre = input("Enter a genre: ")
+            genre_number = ui.movie_genres()
+            selected_genre = ui.dict_movie_genre[genre_number]
             results = search_by_genre(movie_library, selected_genre)
 
             if not results:
